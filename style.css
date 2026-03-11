@@ -1,0 +1,172 @@
+/* --- 1. 基本設定（背景とフォント） --- */
+body {
+    background: linear-gradient(135deg, #a1c4fd 0%, #c2e9fb 100%);
+    font-family: "Kiwi Maru", "Hiragino Maru Gothic ProN", sans-serif;
+    display: flex;
+    justify-content: center;
+    padding: 20px 10px;
+    margin: 0;
+    min-height: 100vh;
+}
+
+/* --- 2. ノート本体（スマホ全画面対応） --- */
+#app {
+    background-color: rgba(255, 249, 235, 0.96);
+    width: 100%;
+    max-width: 500px;
+    min-height: 90vh;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    position: relative;
+    padding: 30px 10px 80px 50px; /* 左のマージン線を少し詰め、右を広げました */
+    box-sizing: border-box;
+    border-radius: 12px;
+    backdrop-filter: blur(8px);
+    overflow: hidden;
+}
+
+/* 赤いマージン線 */
+#app::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 42px; /* 少し左に寄せてスペース確保 */
+    width: 2px; height: 100%;
+    background-color: #ff7b7b;
+    z-index: 1;
+}
+
+/* バインダー穴 */
+#app::after {
+    content: "";
+    position: absolute;
+    top: 30px; left: 12px;
+    width: 18px; height: calc(100% - 60px);
+    background-image: radial-gradient(circle, rgba(0,0,0,0.15) 5px, transparent 6px);
+    background-size: 100% 40px;
+}
+
+/* --- 3. ヘッダー --- */
+.notebook-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(93, 169, 233, 0.1);
+    padding: 10px;
+    border-radius: 20px;
+    margin-bottom: 20px;
+    color: #0077cc;
+}
+
+/* --- 4. 記入エリア（付箋） --- */
+.input-area {
+    background-color: #ffffa0;
+    padding: 15px;
+    margin-bottom: 30px;
+    box-shadow: 3px 3px 10px rgba(0,0,0,0.1);
+    transform: rotate(-1deg);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    border-bottom-right-radius: 40px 10px;
+}
+
+.input-area input {
+    border: none;
+    border-bottom: 1px dashed #999;
+    background: transparent;
+    font-size: 1.2rem; /* 入力文字を大きく */
+    padding: 8px;
+    font-family: inherit;
+}
+
+#addButton {
+    background: #5da9e9;
+    color: white;
+    border: none;
+    padding: 12px;
+    border-radius: 8px;
+    font-weight: bold;
+    font-family: inherit;
+}
+
+/* --- 5. リストと罫線（ここが重要！） --- */
+.notebook-body ul {
+    list-style: none;
+    padding: 0; margin: 0;
+    background-image: linear-gradient(0deg, #a0e0ff 1px, transparent 1px);
+    background-size: 100% 40px;
+    line-height: 40px;
+}
+
+.notebook-body li {
+    display: flex;
+    justify-content: space-between; /* 左右に振り分け */
+    align-items: center;
+    min-height: 40px;
+    padding: 0;
+    flex-wrap: nowrap; /* 絶対に改行させない */
+}
+
+/* 項目名（左側） */
+.item-name {
+    flex: 1;             /* 余ったスペースを全部使う */
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis; /* 長いと ... になる */
+    font-size: 1.1rem;
+    color: #333;
+    min-width: 0;        /* 省略を効かせる魔法 */
+}
+
+/* 右側コンテンツ（金額・加算・削除）を一括り */
+.item-right-content {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    flex-shrink: 0;      /* 右側は絶対に縮まない */
+}
+
+.amount {
+    font-size: 1.1rem;
+    font-weight: bold;
+    color: #0077cc;
+    white-space: nowrap;
+}
+
+/* 加算エリアを極限までコンパクトに */
+.add-on-area {
+    display: flex;
+    align-items: center;
+    border: 1px solid #5da9e9;
+    border-radius: 12px;
+    padding: 0 4px;
+    background: white;
+    transform: scale(0.85); /* 15%小さくしてスペース稼ぎ */
+}
+
+.add-on-input {
+    width: 35px;
+    border: none;
+    font-size: 0.9rem;
+    text-align: center;
+    font-family: inherit;
+}
+
+/* 削除ボタン */
+.delete-btn {
+    background: none;
+    border: none;
+    color: #ffadad;
+    font-size: 1.2rem;
+    cursor: pointer;
+    padding: 0 5px;
+}
+
+/* --- 6. 合計表示 --- */
+.total-area {
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+    font-size: 1.3rem;
+    font-weight: bold;
+    color: #0077cc;
+}
